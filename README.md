@@ -57,7 +57,7 @@ Java 21 · Spring AI · PostgreSQL + pgvector · BM25 · React · SSE · Docker
 
 | Contribution | Coverage | Product flow |
 |---|---:|---|
-| 79 commits, team of 4 | 38 test files | Barcode → reminders → recipes → donation |
+| 67/168 commits (40%), team of 4 | 200+ Jest tests | Barcode → reminders → recipes → donation |
 
 Built barcode lookup, a multi-provider LLM recipe pipeline, and an offline-safe donation data pipeline.
 
@@ -224,7 +224,7 @@ Every search in the trace shows how each section was found: its dense rank, keyw
 - **Multi-provider LLM recipe pipeline** with structured JSON validation, secure API key storage, and unified error handling
 - **Donation data pipeline** built on OpenStreetMap, with offline snapshots, a backup-server fallback, and protection against overwriting good data with empty data
 - **UX from a 4-person think-aloud study:** shows item creation dates, and adds swipe-to-delete with confirmation
-- Accessibility coverage and deterministic screen tests, tested on iOS and Android
+- Tested on iOS and Android; 78/80 in the codebase assessment
 
 </details>
 
