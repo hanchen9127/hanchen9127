@@ -125,8 +125,8 @@ Python · PyTorch · NumPy · SciPy · pandas
 <br>
 
 <p align="center">
-  <img src="assets/thinkxecai-agentic-run.gif" width="760" alt="An Agentic run: the question is sent, the agent searches the knowledge bases and reads documents step by step, then answers with sources"/>
-  <br><sub>An Agentic run on the synthetic FlowPay benchmark: four live tool steps, then an answer that names its sources.<br>Retrieval works across English and Chinese: this knowledge base is mostly Chinese, so an English question is answered in English, citing Chinese section titles.</sub>
+  <img src="assets/thinkxecai-agentic-run.gif" width="760" alt="An Agentic run: a chat is opened from the overview, the question is sent, the agent searches the knowledge bases and reads documents step by step, then answers with sources"/>
+  <br><sub>An Agentic run on the synthetic FlowPay benchmark, started from the overview: five tool steps, then an answer that names its sources.<br>Retrieval works across English and Chinese: this knowledge base is mostly Chinese, so an English question is answered in English, citing Chinese section titles.</sub>
 </p>
 
 ```mermaid
