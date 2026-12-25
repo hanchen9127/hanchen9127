@@ -40,9 +40,9 @@ Python · FastAPI · PostgreSQL · Next.js · React · GitHub Actions
 
 | Runtime | Retrieval | Quality |
 |---|---:|---:|
-| Think-Execute loop | Naive / Hybrid / Agentic | 1,500+ tests in CI |
+| Think-Execute loop | Naive / Hybrid / Agentic | 2,400+ tests in CI |
 
-Built alone from zero to v1.0, spec-first, with every decision recorded: [96 ADRs](https://github.com/hanchen9127/ThinkXecAI/tree/main/docs/adr).
+Built alone from zero to [v2.0](https://github.com/hanchen9127/ThinkXecAI/releases/tag/v2.0.0), spec-first, with every decision recorded: [106 ADRs](https://github.com/hanchen9127/ThinkXecAI/tree/main/docs/adr).
 
 Java 21 · Spring AI · PostgreSQL + pgvector · BM25 · React · SSE · Docker
 
@@ -157,7 +157,7 @@ flowchart LR
 
 **How it was built.** Spec-driven development: specs first, a written plan before every phase, then Claude Code builds to the spec. Every change passes a double review, mine first and then two reviewer subagents.
 
-**Agent runtime.** A Think-Execute loop with tool calling, persistent conversation state, and real-time SSE streaming, with support for stopping and retrying a run. A registry-based model layer means a new LLM provider plugs in without touching the loop.
+**Agent runtime.** A Think-Execute loop with tool calling, persistent conversation state, and real-time SSE streaming of each step and of the answer as it is written, with support for stopping and retrying a run. Sending is safe to repeat, each step is saved as it completes, a run cut off by a restart is marked interrupted, and a chat that loses its connection catches up on what it missed. A registry-based model layer means a new LLM provider plugs in without touching the loop.
 
 **Safe tool use.** Server-side access checks on knowledge bases, a read-only SQL tool on its own limited login, and rejection of tool messages injected by the client.
 
@@ -171,7 +171,16 @@ Knowledge bases can be in English, Chinese, or both: multilingual `bge-m3` embed
 | Hybrid | Vector + BM25, fused, then a local re-ranker |
 | Agentic | The agent plans its own searches and data queries within a budget |
 
-A benchmark scores every mode on retrieval, answers, tool use, and cost. Measured first, then improved: on the test split, Hybrid's first 10 sections hold **0.532** of a question's evidence on average, against Naive's **0.387** ([results](https://github.com/hanchen9127/ThinkXecAI/blob/main/docs/evaluation/hybrid-vs-naive.md)).
+A benchmark scores every mode on retrieval, answers, tool use, and cost, with model judges cross-checked by word overlap, a second judge and DeepEval. Measured first, then improved, on 240 test cases:
+
+| | Naive | Hybrid | Agentic |
+|---|---:|---:|---:|
+| Evidence in the first 10 sections | 0.387 | **0.532** | — |
+| Answers that pass | 0.53 | **0.60** | 0.59 |
+| Multi-turn cases, with a simulated user | 0.33 | 0.42 | **0.54** |
+| Tokens per case | 3,650 | 3,697 | 147,375 |
+
+Hybrid beats Naive on evidence and answers at about the same cost; Agentic wins when a conversation holds facts back, at about 40 times the tokens ([results](https://github.com/hanchen9127/ThinkXecAI/blob/main/docs/evaluation/three-modes.md)).
 
 Every search in the trace shows how each section was found: its dense rank, keyword rank, and re-ranker score.
 
@@ -186,6 +195,7 @@ Every search in the trace shows how each section was found: its dense rank, keyw
 - [ADR 030](https://github.com/hanchen9127/ThinkXecAI/blob/main/docs/adr/v1/adr030_sql_tool_single_statement_own_connection.md): read-only SQL on its own connection, after a review reproduced a write
 - [ADR 088](https://github.com/hanchen9127/ThinkXecAI/blob/main/docs/adr/v2/adr088_exact_vector_search.md): exact vector search replaced the HNSW index, which could silently miss sections
 - [ADR 087](https://github.com/hanchen9127/ThinkXecAI/blob/main/docs/adr/v2/adr087_hybrid_pipeline.md): Hybrid fuses dense and BM25 results by reciprocal rank, then re-ranks them
+- [ADR 103](https://github.com/hanchen9127/ThinkXecAI/blob/main/docs/adr/v2/adr103_sse_resume_and_streaming.md): numbered messages let a chat resume after a lost connection, while the answer streams as it is written
 
 </details>
 
