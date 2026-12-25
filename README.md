@@ -86,6 +86,8 @@ Python · PyTorch · NumPy · SciPy · pandas
 
 ## Project details
 
+<a name="hej"></a>
+
 <details>
 <summary><b>Hej: delivery, release assurance, and performance</b></summary>
 
@@ -114,6 +116,8 @@ Python · PyTorch · NumPy · SciPy · pandas
 *The repository is private (client work), so details are available on request.*
 
 </details>
+
+<a name="thinkxecai"></a>
 
 <details>
 <summary><b>ThinkXecAI: architecture, decisions, and retrieval</b></summary>
@@ -199,6 +203,8 @@ Every search in the trace shows how each section was found: its dense rank, keyw
 
 </details>
 
+<a name="food-tracker"></a>
+
 <details>
 <summary><b>Smart Food Expiry Tracker: data pipelines and user research</b></summary>
 
@@ -221,6 +227,8 @@ Every search in the trace shows how each section was found: its dense rank, keyw
 - Accessibility coverage and deterministic screen tests, tested on iOS and Android
 
 </details>
+
+<a name="ma-aif"></a>
 
 <details>
 <summary><b>MA-AIF: research question, method, and finding</b></summary>
