@@ -282,3 +282,7 @@ Every search in the trace shows how each section was found: its dense rank, keyw
 |---|---|
 | [SupportGenerator](https://github.com/hanchen9127/SupportGenerator) | Python geometry algorithms and automated tests for 3D-printing support structures (Asiga project) |
 | [GeneAnalysis](https://github.com/hanchen9127/GeneAnalysis) | R Shiny and machine-learning classifiers for kidney-transplant outcomes across 636 patients |
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=hanchen9127&label=Profile%20views&color=555555&style=flat" alt="Profile views"/>
+</p>
